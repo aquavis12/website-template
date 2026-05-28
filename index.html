@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Name — Your Title</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  /* ── TOKENS ─────────────────────────────────────────────── */
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --accent: #ff6b35;
+    --accent2: #ffd166;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --radius: 14px;
+    --glow: 0 0 40px rgba(255,107,53,0.18);
+  }
+
+  /* ── RESET ───────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ── NAV ─────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 2.5rem;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 800; font-size: 1.15rem;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── HERO ────────────────────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 60% at 65% 45%, rgba(255,107,53,0.09) 0%, transparent 70%);
+  }
+  .hero-grid {
+    max-width: 1100px; margin: auto;
+    display: grid; grid-template-columns: 1fr 340px;
+    gap: 4rem; align-items: center;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 999px; padding: 0.35rem 0.9rem;
+    font-size: 0.78rem; font-weight: 500; color: var(--accent);
+    margin-bottom: 1.4rem; width: fit-content;
+    letter-spacing: 0.03em;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; }
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    font-weight: 800; line-height: 1.08;
+    letter-spacing: -1.5px; margin-bottom: 1.4rem;
+  }
+  h1 em { color: var(--accent); font-style: normal; }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted); max-width: 500px;
+    margin-bottom: 2rem; font-weight: 300;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.72rem 1.5rem; border-radius: 8px;
+    font-size: 0.88rem; font-weight: 500; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    box-shadow: 0 4px 24px rgba(255,107,53,0.35);
+  }
+  .btn-primary:hover { background: #ff7d4f; transform: translateY(-1px); }
+  .btn-ghost {
+    border: 1px solid var(--border); color: var(--text);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: var(--surface2); }
+
+  /* Stats row */
+  .hero-stats {
+    display: flex; gap: 2.2rem; margin-top: 2.5rem; flex-wrap: wrap;
+  }
+  .stat { text-align: left; }
+  .stat-num {
+    font-family: var(--font-head); font-weight: 800; font-size: 2rem;
+    color: var(--text); line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.2rem; }
+
+  /* Avatar card */
+  .hero-avatar {
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar-wrap {
+    width: 280px; height: 280px; border-radius: 50%;
+    border: 2px solid rgba(255,107,53,0.3);
+    box-shadow: var(--glow);
+    overflow: hidden; background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+  }
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ── SECTIONS ────────────────────────────────────────────── */
+  section {
+    padding: 5rem 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .section-inner { max-width: 1100px; margin: auto; }
+  .section-label {
+    font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--accent); font-weight: 600; margin-bottom: 0.6rem;
+  }
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800; letter-spacing: -0.8px;
+    margin-bottom: 1rem; line-height: 1.15;
+  }
+  h2 em { color: var(--accent); font-style: normal; }
+  .section-desc { color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; }
+
+  /* ── ABOUT ───────────────────────────────────────────────── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 300px; gap: 4rem; align-items: start;
+  }
+  .about-text p { color: var(--muted); margin-bottom: 1rem; font-weight: 300; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-meta { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+  .meta-row {
+    display: flex; gap: 1rem;
+    font-size: 0.85rem; padding: 0.8rem 1rem;
+    background: var(--surface2); border-radius: 8px; border: 1px solid var(--border);
+  }
+  .meta-key { color: var(--muted); min-width: 90px; font-weight: 500; }
+  .meta-val { color: var(--text); }
+  .meta-val a { color: var(--accent); }
+
+  /* ── CERTIFICATIONS ──────────────────────────────────────── */
+  .cert-group { margin-bottom: 2rem; }
+  .cert-group-label {
+    font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+    color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 1rem; padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .cert-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.55rem 1rem;
+    font-size: 0.83rem; font-weight: 500; color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .cert-pill:hover { border-color: rgba(255,107,53,0.4); background: rgba(255,107,53,0.06); }
+  .cert-badge {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 700;
+  }
+  .badge-pro { background: rgba(255,107,53,0.15); color: var(--accent); }
+  .badge-spec { background: rgba(255,209,102,0.15); color: var(--accent2); }
+  .badge-assoc { background: rgba(100,160,255,0.15); color: #7eb8ff; }
+  .badge-found { background: rgba(120,200,120,0.15); color: #7acc7a; }
+
+  /* ── TALKS ───────────────────────────────────────────────── */
+  .talks-list { display: flex; flex-direction: column; gap: 1rem; }
+  .talk-card {
+    display: grid; grid-template-columns: 90px 1fr auto;
+    gap: 1.2rem; align-items: center;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.2rem 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .talk-card:hover { border-color: rgba(255,107,53,0.3); transform: translateX(4px); }
+  .talk-date { font-size: 0.78rem; color: var(--muted); text-align: center; font-weight: 500; }
+  .talk-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem; }
+  .talk-topic { font-size: 0.82rem; color: var(--muted); }
+  .talk-location {
+    font-size: 0.75rem; color: var(--accent); text-align: right;
+    white-space: nowrap; font-weight: 500;
+  }
+
+  /* ── BLOG ────────────────────────────────────────────────── */
+  .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.2rem; }
+  .blog-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+  .blog-card:hover { border-color: rgba(255,107,53,0.3); transform: translateY(-3px); }
+  .blog-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .blog-tag {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em;
+    font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 4px;
+    background: rgba(255,107,53,0.1); color: var(--accent);
+  }
+  .blog-title { font-family: var(--font-head); font-weight: 700; font-size: 0.95rem; line-height: 1.35; color: var(--text); }
+  .blog-meta { font-size: 0.78rem; color: var(--muted); margin-top: auto; }
+
+  /* ── AWARDS ──────────────────────────────────────────────── */
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .award-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .award-card:hover { border-color: rgba(255,209,102,0.3); }
+  .award-year { font-size: 0.72rem; color: var(--accent2); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .award-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .award-org { font-size: 0.82rem; color: var(--muted); }
+
+  /* ── TIMELINE ────────────────────────────────────────────── */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .tl-item {
+    position: relative; margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+  .tl-item::before {
+    content: ''; position: absolute; left: -2.4rem; top: 0.4rem;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--bg);
+  }
+  .tl-date { font-size: 0.75rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.3rem; }
+  .tl-title { font-family: var(--font-head); font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; }
+  .tl-desc { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── CONNECT ─────────────────────────────────────────────── */
+  .connect-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .connect-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 0.65rem 1.1rem;
+    font-size: 0.85rem; font-weight: 500; color: var(--text);
+    transition: all 0.2s;
+  }
+  .connect-link:hover { border-color: rgba(255,107,53,0.4); color: var(--accent); background: rgba(255,107,53,0.06); }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    text-align: center;
+    font-size: 0.8rem; color: var(--muted);
+  }
+  footer a { color: var(--accent); }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { gap: 1.2rem; }
+    #hero { padding: 7rem 1.2rem 3rem; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-avatar { order: -1; }
+    .avatar-wrap { width: 160px; height: 160px; font-size: 3rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    section { padding: 3.5rem 1.2rem; }
+    .talk-card { grid-template-columns: 1fr; gap: 0.4rem; }
+    .talk-date, .talk-location { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">yourname.</div><!-- ✏ Change to your name -->
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#certifications">certs</a></li>
+    <li><a href="#talks">talks</a></li>
+    <li><a href="#blog">blog</a></li>
+    <li><a href="#awards">awards</a></li>
+    <li><a href="#timeline">journey</a></li>
+    <li><a href="#connect">connect</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ═════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">AWS Community Builder · Security</div><!-- ✏ Your community tag -->
+      <h1>Your <em>Name</em><br>Here</h1><!-- ✏ Your name -->
+      <p class="hero-sub">
+        <strong>Cloud & AI Engineer</strong> at Your Company, Your City.<!-- ✏ -->
+        <strong> 14x AWS Certified</strong> including all Professional & Specialty exams.<!-- ✏ -->
+        I build, break, write, and speak — all about cloud.
+      </p>
+      <div class="hero-btns">
+        <a href="https://linkedin.com/in/yourprofile" class="btn btn-primary">Connect on LinkedIn</a><!-- ✏ -->
+        <a href="https://dev.to/yourhandle" class="btn btn-ghost">Read the Blog</a><!-- ✏ -->
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">14<span>+</span></div><div class="stat-label">AWS Certs</div></div><!-- ✏ -->
+        <div class="stat"><div class="stat-num">20<span>+</span></div><div class="stat-label">Total Certs</div></div>
+        <div class="stat"><div class="stat-num">8<span>+</span></div><div class="stat-label">Talks Given</div></div>
+        <div class="stat"><div class="stat-num">50<span>+</span></div><div class="stat-label">Blog Posts</div></div>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <!-- ✏ Replace src with your photo URL, or remove img and keep the emoji -->
+      <div class="avatar-wrap">
+        <img src="https://via.placeholder.com/280x280/18181f/ff6b35?text=YOU" alt="Your Photo" onerror="this.parentElement.innerHTML='🧑‍💻'" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <h2>Hey, I'm <em>Your Name.</em></h2><!-- ✏ -->
+    <div class="about-grid">
+      <div class="about-text">
+        <!-- ✏ Write your bio here -->
+        <p>Cloud & AI Engineer at <strong>Your Company</strong>, Your City. My world revolves around <strong>AWS</strong> — architecting production workloads, exploring Gen AI with Bedrock, and building agentic AI frameworks.</p>
+        <p>I hold <strong>14 AWS certifications</strong> including all Professional & Specialty exams, plus Terraform, Vault, Fortinet, and Oracle Cloud. Multi-cloud, security-first.</p>
+        <p>Active <strong>AWS Community Builder (Security)</strong>, technical writer with 50+ articles, and speaker at AWS Community Days across India and internationally.</p>
+      </div>
+      <div class="about-meta">
+        <!-- ✏ Fill in your details -->
+        <div class="meta-row"><span class="meta-key">Role</span><span class="meta-val">Cloud & AI Engineer — Your Company</span></div>
+        <div class="meta-row"><span class="meta-key">Location</span><span class="meta-val">Your City, Country</span></div>
+        <div class="meta-row"><span class="meta-key">Education</span><span class="meta-val">Your College</span></div>
+        <div class="meta-row"><span class="meta-key">Focus</span><span class="meta-val">AWS Security · Gen AI · Cloud Architecture</span></div>
+        <div class="meta-row"><span class="meta-key">Community</span><span class="meta-val"><a href="#">AWS Community Builder →</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CERTIFICATIONS ════════════════════════════════════════ -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-label">Credentials</div>
+    <h2><em>Certifications</em></h2>
+    <p class="section-desc">Your professional certifications across cloud, infrastructure, and security platforms.</p>
+
+    <!-- ✏ Add/remove certification groups and pills as needed -->
+    <div class="cert-group">
+      <div class="cert-group-label">AWS — 14 Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-pill">☁️ SA Professional <span class="cert-badge badge-pro">Pro</span></div>
+        <div class="cert-pill">⚙️ DevOps Engineer Pro <span class="cert-badge badge-pro">Pro</span></div>
+        <div class="cert-pill">🏗️ SA Associate <span class="cert-badge badge-assoc">Assoc</span></div>
+        <div class="cert-pill">💻 Developer Associate <span class="cert-badge badge-assoc">Assoc</span></div>
+        <div class="cert-pill">🛠️ SysOps Admin <span class="cert-badge badge-assoc">Assoc</span></div>
+        <div class="cert-pill">🔐 Security Specialty <span class="cert-badge badge-spec">Spec</span></div>
+        <div class="cert-pill">🌐 Advanced Networking <span class="cert-badge badge-spec">Spec</span></div>
+        <div class="cert-pill">🗄️ Gen AI Professional <span class="cert-badge badge-spec">Spec</span></div>
+        <div class="cert-pill">🤖 ML Specialty <span class="cert-badge badge-spec">Spec</span></div>
+        <div class="cert-pill">📦 Data Engineer <span class="cert-badge badge-assoc">Assoc</span></div>
+        <div class="cert-pill">🧠 ML Associate <span class="cert-badge badge-assoc">Assoc</span></div>
+        <div class="cert-pill">🤖 AI Practitioner <span class="cert-badge badge-found">Found</span></div>
+        <div class="cert-pill">☁️ Cloud Practitioner <span class="cert-badge badge-found">Found</span></div>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <div class="cert-group-label">HashiCorp</div>
+      <div class="cert-grid">
+        <div class="cert-pill">🔷 Terraform Associate</div>
+        <div class="cert-pill">🔑 Vault Associate</div>
+      </div>
+    </div>
+
+    <div class="cert-group">
+      <div class="cert-group-label">Other</div>
+      <div class="cert-grid">
+        <div class="cert-pill">🛡️ Fortinet NSE 1</div>
+        <div class="cert-pill">🛡️ Fortinet NSE 2</div>
+        <div class="cert-pill">🔶 OCI Foundations</div>
+        <div class="cert-pill">🔶 OCI AI Foundations</div>
+      </div>
+    </div>
+
+    <a href="https://credly.com/users/yourhandle" class="btn btn-ghost" style="margin-top:1rem;">View all on Credly →</a><!-- ✏ -->
+  </div>
+</section>
+
+<!-- ══ TALKS ═════════════════════════════════════════════════ -->
+<section id="talks">
+  <div class="section-inner">
+    <div class="section-label">Speaking & Community</div>
+    <h2>On <em>Stage</em></h2>
+    <p class="section-desc">Talks and sessions at conferences, community days, and online events.</p>
+
+    <!-- ✏ Replace each talk-card with your own events -->
+    <div class="talks-list">
+      <div class="talk-card">
+        <div class="talk-date">Oct 2025</div>
+        <div><div class="talk-name">Conference Name 2025</div><div class="talk-topic">Your talk topic here</div></div>
+        <div class="talk-location">City, Country</div>
+      </div>
+      <div class="talk-card">
+        <div class="talk-date">Dec 2025</div>
+        <div><div class="talk-name">Community Day Event</div><div class="talk-topic">Your session topic</div></div>
+        <div class="talk-location">City, Country</div>
+      </div>
+      <div class="talk-card">
+        <div class="talk-date">Feb 2026</div>
+        <div><div class="talk-name">User Group — Your City</div><div class="talk-topic">Agentic AI — From SDK to Runtime</div></div>
+        <div class="talk-location">Your City, Country</div>
+      </div>
+      <div class="talk-card">
+        <div class="talk-date">Apr 2026</div>
+        <div><div class="talk-name">Summit 2026</div><div class="talk-topic">Your talk title here</div></div>
+        <div class="talk-location">City, Country</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BLOG ══════════════════════════════════════════════════ -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="section-label">Writing</div>
+    <h2>From the <em>Blog</em></h2>
+    <p class="section-desc">Technical articles, tutorials, and deep dives.</p>
+
+    <!-- ✏ Replace each card with your own articles -->
+    <div class="blog-grid">
+      <a href="#" class="blog-card">
+        <div class="blog-tags"><span class="blog-tag">AWS</span><span class="blog-tag">GenAI</span></div>
+        <div class="blog-title">Your most recent article title goes here</div>
+        <div class="blog-meta">May 2026 · 15 min read</div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-tags"><span class="blog-tag">DevOps</span><span class="blog-tag">Kubernetes</span></div>
+        <div class="blog-title">Second article — a real-world walkthrough with every step documented</div>
+        <div class="blog-meta">Apr 2026 · 12 min read</div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-tags"><span class="blog-tag">Terraform</span><span class="blog-tag">Security</span></div>
+        <div class="blog-title">Third article — how I solved a complex infrastructure problem</div>
+        <div class="blog-meta">Mar 2026 · 10 min read</div>
+      </a>
+      <a href="#" class="blog-card">
+        <div class="blog-tags"><span class="blog-tag">AWS</span><span class="blog-tag">Networking</span></div>
+        <div class="blog-title">Fourth article — deep dive with architecture diagrams</div>
+        <div class="blog-meta">Feb 2026 · 8 min read</div>
+      </a>
+    </div>
+
+    <div style="display:flex; gap:0.8rem; margin-top:1.5rem; flex-wrap:wrap;">
+      <a href="https://dev.to/yourhandle" class="btn btn-ghost">All posts on Dev.to →</a><!-- ✏ -->
+      <a href="https://yourhashnode.hashnode.dev" class="btn btn-ghost">Hashnode →</a><!-- ✏ -->
+    </div>
+  </div>
+</section>
+
+<!-- ══ AWARDS ════════════════════════════════════════════════ -->
+<section id="awards">
+  <div class="section-inner">
+    <div class="section-label">Recognition</div>
+    <h2><em>Awards</em> & Milestones</h2>
+
+    <!-- ✏ Replace with your awards -->
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-year">2025</div>
+        <div class="award-name">Hackathon Winner</div>
+        <div class="award-org">Your Organization</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2025</div>
+        <div class="award-name">Top Performer</div>
+        <div class="award-org">Your Company</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2024</div>
+        <div class="award-name">Runner-up, Hackathon</div>
+        <div class="award-org">Community Organization</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2022</div>
+        <div class="award-name">Rising Star Award</div>
+        <div class="award-org">Previous Company</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TIMELINE ══════════════════════════════════════════════ -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="section-label">Journey</div>
+    <h2>My <em>Journey</em></h2>
+
+    <!-- ✏ Replace with your own milestones, newest first -->
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">Apr 2026</div>
+        <div class="tl-title">Major Conference Talk</div>
+        <div class="tl-desc">Spoke on stage at a major tech conference about your topic.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Dec 2024–Feb 2025</div>
+        <div class="tl-title">7 Certs in 3 Months</div>
+        <div class="tl-desc">Rapid certification sprint — list certs here.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Aug 2024</div>
+        <div class="tl-title">Joined Your Current Company</div>
+        <div class="tl-desc">Cloud & AI role. New chapter begins.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Mar 2023</div>
+        <div class="tl-title">First Blog Post</div>
+        <div class="tl-desc">Started technical writing. Your first topic.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Oct 2022</div>
+        <div class="tl-title">First AWS Certification</div>
+        <div class="tl-desc">Cloud Practitioner. The spark.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Aug 2021</div>
+        <div class="tl-title">First Job</div>
+        <div class="tl-desc">Where it all began. Your first role in tech.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONNECT ═══════════════════════════════════════════════ -->
+<section id="connect">
+  <div class="section-inner">
+    <div class="section-label">Connect</div>
+    <h2>Find me <em>everywhere</em></h2>
+    <p class="section-desc">Let's connect, collaborate, or just say hi.</p>
+
+    <!-- ✏ Update links with your own profiles -->
+    <div class="connect-links">
+      <a href="https://linkedin.com/in/yourhandle" class="connect-link">💼 LinkedIn</a>
+      <a href="https://youtube.com/@yourhandle" class="connect-link">▶ YouTube</a>
+      <a href="https://dev.to/yourhandle" class="connect-link">✍ Dev.to</a>
+      <a href="https://github.com/yourhandle" class="connect-link">🐙 GitHub</a>
+      <a href="https://credly.com/users/yourhandle" class="connect-link">🏅 Credly</a>
+      <a href="https://twitter.com/yourhandle" class="connect-link">🐦 Twitter / X</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer>
+  © 2026 · <a href="#">yourname.com</a><!-- ✏ --> · Built with ❤️
+</footer>
+
+</body>
+</html>
